@@ -1,0 +1,62 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.near">
+
+    <!-- ✅ NFC Permissions -->
+    <uses-permission android:name="android.permission.NFC" />
+    <!-- Removed android.permission.NFC_TRANSACTION_EVENT (privileged; not for third-party apps) -->
+
+    <!-- ✅ Declare NFC hardware features (not required to allow install on non-NFC devices) -->
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- Remove HCE feature if HCE is not implemented -->
+
+    <!-- ✅ Optional (for Nearby APIs) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:label="near">
+
+        <!-- ✅ Enable Nearby/NFC metadata -->
+        <meta-data
+            android:name="com.google.android.gms.nearby.ENABLED"
+            android:value="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- ✅ Theme visible before Flutter initializes -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <!-- ✅ App launch -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Removed TECH_DISCOVERED background dispatch; using foreground sessions via nfc_manager -->
+        </activity>
+
+        <!-- ✅ Flutter required meta-data -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- ✅ Allow text processing intents (optional) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+</manifest>
